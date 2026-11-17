@@ -74,7 +74,7 @@ async function menuLinks(
 }
 
 const topLink =
-  "relative flex h-10 items-center gap-1 px-3 text-[0.9375rem] whitespace-nowrap text-ink-2 transition-colors duration-200 hover:text-ink aria-[current=page]:text-ink";
+  "relative flex h-10 items-center gap-1 px-2 2xl:px-3 text-[0.9375rem] whitespace-nowrap text-ink-2 transition-colors duration-200 hover:text-ink aria-[current=page]:text-ink";
 
 const panelLink =
   "flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink";
@@ -161,7 +161,7 @@ export async function Header({
                 button instead. Dropdowns open on hover or keyboard focus. */}
             <nav
               aria-label={nav.menuLabel}
-              className="relative hidden flex-1 items-center justify-center gap-1 xl:flex"
+              className="relative hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex"
             >
               {nav.items.map((entry) => {
                 const links = linksOf(entry);
@@ -267,7 +267,7 @@ export async function Header({
                                     {link.image ? (
                                       <Image
                                         src={link.image} unoptimized={isPlainFile(link.image)}
-                                        alt=""
+                                        alt={link.label}
                                         fill
                                         sizes="200px"
                                         style={link.focus ? { objectPosition: link.focus } : undefined}
@@ -304,7 +304,7 @@ export async function Header({
                                       {link.image ? (
                                         <Image
                                           src={link.image} unoptimized={isPlainFile(link.image)}
-                                          alt=""
+                                          alt={link.label}
                                           fill
                                           sizes="140px"
                                           className="object-cover object-top transition-transform duration-500 ease-(--ease-soft) group-hover/tile:scale-[1.05]"
@@ -359,7 +359,7 @@ export async function Header({
                                     {link.image ? (
                                       <Image
                                         src={link.image} unoptimized={isPlainFile(link.image)}
-                                        alt=""
+                                        alt={link.label}
                                         fill
                                         sizes="56px"
                                         className="object-cover transition-transform duration-500 group-hover/tile:scale-[1.08]"
@@ -386,7 +386,7 @@ export async function Header({
                                     {link.image ? (
                                       <Image
                                         src={link.image} unoptimized={isPlainFile(link.image)}
-                                        alt=""
+                                        alt={link.label}
                                         fill
                                         sizes="56px"
                                         className="object-cover"
@@ -457,16 +457,16 @@ export async function Header({
             <div className="ms-auto flex items-center gap-2 xl:ms-0">
               {/* The shorter of the two approved labels. The long one is on the
                   buttons that actually carry the page. */}
+              {/* Opens the pop-up form below; a link to the form on the page
+                  until the JavaScript arrives. */}
               <span className="hidden lg:block">
-                <ConsultationDialog
-                  label={cta.secondary}
+                <a
+                  href="#plan"
+                  aria-haspopup="dialog"
                   className={`${btnPrimary.replace("rounded-md", "rounded-full").replace("min-h-13", "h-10")} px-4.5 text-[0.875rem] sm:px-4.5`}
-                  text={site.consultation}
-                  form={site.form}
-                  dialCodes={dialCodesFor(iso, lang.code)}
-                  defaultIso={iso ?? defaultIso}
-                  defaultCountry={countryName}
-                />
+                >
+                  {cta.secondary}
+                </a>
               </span>
 
               {/* Mobile menu. <details> keeps it working with no JavaScript. */}
@@ -547,7 +547,7 @@ export async function Header({
                                   {link.image ? (
                                     <Image
                                       src={link.image} unoptimized={isPlainFile(link.image)}
-                                      alt=""
+                                      alt={link.label}
                                       fill
                                       sizes="36px"
                                       className="object-cover"
@@ -613,6 +613,15 @@ export async function Header({
           </Container>
         </div>
       </header>
+
+      {/* The pop-up form: every "#plan" and "#reports" button on the page opens it. */}
+      <ConsultationDialog
+        text={site.consultation}
+        form={site.form}
+        dialCodes={dialCodesFor(iso, lang.code)}
+        defaultIso={iso ?? defaultIso}
+        defaultCountry={countryName}
+      />
     </>
   );
 }

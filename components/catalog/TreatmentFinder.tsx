@@ -48,7 +48,7 @@ function Thumb({
     >
       <Image
         src={photo.src}
-        alt=""
+        alt={photo.alt}
         fill
         sizes="80px"
         className="object-cover"
@@ -322,8 +322,21 @@ export function BodyPicker({
   const [hover, setHover] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const bubble = useRef<HTMLDivElement>(null);
 
   const area = allAreas.find((a) => a.id === picked) ?? null;
+
+  /** Keeps the name bubble just above the pointer, inside the box. */
+  const follow = (e: React.PointerEvent<HTMLDivElement>) => {
+    const tip = bubble.current;
+    if (!tip || e.pointerType !== "mouse") return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const half = tip.offsetWidth / 2 + 8;
+    const x = Math.min(box.width - half, Math.max(half, e.clientX - box.left));
+    const y = Math.max(tip.offsetHeight + 8, e.clientY - box.top - 14);
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+  };
 
   const pick = (id: string) => {
     setPicked(id);
@@ -376,7 +389,7 @@ export function BodyPicker({
           </button>
         </div>
 
-        <div className="relative h-[380px] w-full shrink-0 grow select-none sm:h-[440px]">
+        <div onPointerMove={follow} className="relative h-[380px] w-full shrink-0 grow select-none sm:h-[440px]">
           <div
             aria-hidden
             className="absolute bottom-4 left-1/2 h-4 w-36 -translate-x-1/2 rounded-[50%] bg-ink/10 blur-[6px]"
@@ -390,11 +403,13 @@ export function BodyPicker({
             onPick={pick}
             onDragging={setDragging}
           />
-          {/* Name of the part under the pointer. */}
+          {/* Name of the part under the pointer, in a bubble that sits just
+              above the pointer and points down at the part. */}
           <div
+            ref={bubble}
             aria-hidden
-            className={`pointer-events-none absolute inset-x-0 bottom-2 mx-auto w-fit rounded-full bg-deep px-3 py-1.5 text-sm font-medium text-white transition-[opacity,translate] duration-300 ${
-              hover && !dragging ? "opacity-100" : "translate-y-1 opacity-0"
+            className={`pointer-events-none absolute top-0 left-1/2 w-max -translate-x-1/2 -translate-y-full rounded-full bg-deep px-3 py-1.5 text-center text-sm leading-tight font-medium whitespace-nowrap text-white shadow-lift transition-opacity duration-200 after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-x-[6px] after:border-t-[6px] after:border-x-transparent after:border-t-deep ${
+              hover && !dragging ? "opacity-100" : "opacity-0"
             }`}
           >
             {allAreas.find((a) => a.id === hover)?.name ?? " "}
@@ -407,27 +422,33 @@ export function BodyPicker({
         </p>
       </div>
 
-      {/* Problems the figure can't show, and a plain list for anyone who
-          would rather not use the figure. */}
-      <div className="flex flex-wrap items-center gap-2 p-5 sm:px-7">
-        <span className="text-sm font-medium text-ink-3">
-          {text.notOnePlace}
-        </span>
-        {wholeBody.map((a) => (
-          <button
-            key={a.id}
-            onClick={() => pick(a.id)}
-            className="inline-flex min-h-9 cursor-pointer items-center rounded-full border border-hairline bg-surface px-4 text-sm font-medium text-ink-2 transition-colors hover:border-line hover:bg-accent-quiet hover:text-ink"
-          >
-            {a.name}
-          </button>
-        ))}
-        <label className="relative ms-auto">
+      {/* Problems the figure can't show, as an even grid of buttons, and
+          under them a plain list for anyone who would rather not use the
+          figure. */}
+      <div className="space-y-3 p-5 sm:px-7">
+        <p className="text-sm font-medium text-ink-3">{text.notOnePlace}</p>
+        <div className="grid grid-cols-2 gap-2">
+          {wholeBody.map((a) => (
+            <button
+              key={a.id}
+              onClick={() => pick(a.id)}
+              className="group flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-lg border border-hairline bg-surface px-3.5 text-start text-sm leading-snug font-medium text-ink-2 transition-colors hover:border-accent/40 hover:bg-accent-quiet hover:text-ink"
+            >
+              {a.name}
+              <ArrowRightIcon
+                size={14}
+                className="shrink-0 text-ink-3 transition-[translate,color] duration-300 group-hover:translate-x-0.5 group-hover:text-accent rtl:rotate-180"
+                aria-hidden
+              />
+            </button>
+          ))}
+        </div>
+        <label className="relative block">
           <span className="sr-only">{text.listLabel}</span>
           <select
             value=""
             onChange={(e) => e.target.value && pick(e.target.value)}
-            className="min-h-9 cursor-pointer appearance-none rounded-full border border-hairline bg-surface ps-4 pe-9 text-sm text-ink-2 transition-colors hover:border-line"
+            className="min-h-12 w-full cursor-pointer appearance-none rounded-lg border border-hairline bg-surface-2 ps-3.5 pe-10 text-sm font-medium text-ink-2 transition-colors hover:border-line"
           >
             <option value="">{text.listPlaceholder}</option>
             {bodyAreas.map((a) => (
@@ -438,7 +459,7 @@ export function BodyPicker({
           </select>
           <CaretDownIcon
             size={14}
-            className="pointer-events-none absolute end-3.5 top-1/2 -translate-y-1/2 text-ink-3"
+            className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-ink-3"
             aria-hidden
           />
         </label>

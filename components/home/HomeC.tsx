@@ -25,7 +25,7 @@ import { BodyPicker, FinderSearch } from "@/components/catalog/TreatmentFinder";
 import { Container } from "@/components/ui/Container";
 import { TrustFigures } from "@/components/home/TrustFigures";
 import { handledIcons } from "@/components/ui/HandledIcon";
-import { btnPrimary, eyebrow } from "@/components/ui/styles";
+import { btnPrimary } from "@/components/ui/styles";
 import { getText } from "@/lib/i18n/text";
 import { finderWords, type Text } from "@/lib/i18n/source";
 import { defaultIso } from "@/content/dial-codes";
@@ -39,6 +39,7 @@ import {
   nameOf,
 } from "@/lib/catalog";
 import { EnquiryForm } from "@/components/form/EnquiryForm";
+import { JourneyMap } from "@/components/home/JourneyMap";
 
 /**
  * Home page: the patient's journey in nine steps.
@@ -110,6 +111,98 @@ function Block({
 /** Two-digit step number, for example "04". */
 const num = (n: number) => String(n).padStart(2, "0");
 
+/** One photo per journey step, in order. */
+const journeyPhotos = [
+  "/photos/journey/find.jpg",
+  "/photos/care/consult.jpg",
+  "/photos/care/mri.jpg",
+  "/photos/journey/visa.jpg",
+  "/photos/journey/flight.jpg",
+  "/photos/journey/followup.jpg",
+];
+
+type JourneyPhase = Text["home"]["journey"]["phases"][number];
+
+/** One heartbeat between two steps, in a box 100 wide and 48 high: level, a
+ * small P wave, the spike, a T wave, and level again. */
+const beatPath =
+  "M0 24 L30 24 Q34 18 38 24 L45 24 L47 27 L50 4 L53 34 L55.5 24 L60 24 C64 16 68 16 72 24 L100 24";
+
+/**
+ * The journey. On wide screens, a map with a heartbeat trace running through
+ * a point for each step (components/home/JourneyMap.tsx). On a phone, tablet
+ * or small laptop, the steps sit in a row that slides sideways, joined by the
+ * same heartbeat.
+ */
+function JourneyRoute({ phases }: { phases: JourneyPhase[] }) {
+  const steps = phases.flatMap((phase) => phase.steps.map((step) => ({ ...step, phase: phase.name })));
+  const count = steps.length;
+
+  return (
+    <>
+      <div className="hidden xl:block">
+        <JourneyMap steps={steps} photos={journeyPhotos} />
+      </div>
+
+      {/* Phone, tablet and small laptop: the stops in a row that slides sideways. */}
+      <div className="-mx-5 snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 pb-3 [scrollbar-width:thin] sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:-mx-12 lg:scroll-px-12 lg:px-12 xl:hidden">
+        <div className="min-w-[56rem]">
+        {/* Each phase name sits centred over its own steps, under a thin bracket. */}
+        <div aria-hidden className="grid grid-cols-6">
+          {phases.map((phase) => (
+            <div key={phase.name} className="mx-2 text-center" style={{ gridColumn: `span ${phase.steps.length}` }}>
+              <span className="text-xs font-semibold tracking-[0.08em] text-accent uppercase">{phase.name}</span>
+              <span className="mt-1.5 block h-1.5 rounded-t-md border-x border-t border-accent/30" />
+            </div>
+          ))}
+        </div>
+        <ol className="mt-2 grid grid-cols-6">
+          {steps.map((step, n) => (
+            <li key={step.title} className="min-w-0 snap-start">
+              <a href={step.href} className="group flex h-full flex-col items-center text-center">
+                <span className="sr-only">{step.phase}: </span>
+                <span className="relative mx-2 block aspect-[4/3] w-[calc(100%-1rem)] overflow-hidden rounded-lg bg-surface-2">
+                  <Image
+                    src={journeyPhotos[n]}
+                    alt={step.title}
+                    fill
+                    sizes="160px"
+                    className="object-cover transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.06]"
+                  />
+                </span>
+                <span className="relative mt-4 flex w-full justify-center">
+                  {/* A heartbeat from this step to the next, behind the numbers. */}
+                  {n === count - 1 ? null : (
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 100 48"
+                      preserveAspectRatio="none"
+                      className="absolute start-1/2 top-1/2 h-12 w-full -translate-y-1/2 overflow-visible rtl:-scale-x-100"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d={beatPath} className="stroke-brand/70" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+                    </svg>
+                  )}
+                  <span className="relative z-10 grid size-10 place-items-center rounded-full bg-accent font-mono text-sm font-medium text-accent-ink shadow-[0_0_0_5px_var(--color-bg)]">
+                    {num(n + 1)}
+                  </span>
+                </span>
+                <span className="mt-3 block px-2 text-[0.9375rem] leading-snug font-medium text-balance transition-colors group-hover:text-accent">
+                  {step.title}
+                </span>
+                <span className="mt-1 block px-2 text-sm leading-snug text-pretty text-ink-3">{step.body}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        </div>
+      </div>
+    </>
+  );
+}
+
 function More({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
@@ -130,7 +223,7 @@ function More({ href, children }: { href: string; children: React.ReactNode }) {
 export async function HomeC({ place }: { place: string }) {
   const text = await getText();
   const { home, site, global: content } = text;
-  const { hero, hospitals, countryInfo, faq, enquiry } = content;
+  const { hospitals, countryInfo, faq, enquiry } = content;
   const { journey, treatment, compare, opinion, visa, travel, aftercare } =
     home;
   const picture = (text.places.find((p) => p.slug === place) ?? text.places[0])
@@ -148,7 +241,7 @@ export async function HomeC({ place }: { place: string }) {
           on it alone; the form, the line along its foot and the header then
           come in (see components/site/Intro.tsx). */}
       <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-deep text-white">
-        <h1 className="sr-only">{hero.headline}</h1>
+        <h1 className="sr-only">{content.meta.title}</h1>
         {picture.src ? (
           <Image
             src={picture.src}
@@ -256,47 +349,7 @@ export async function HomeC({ place }: { place: string }) {
         intro={journey.intro}
         stacked
       >
-        <div className="space-y-8">
-          {journey.phases.map((phase, p) => (
-            <div key={phase.name}>
-              <p className={eyebrow}>{phase.name}</p>
-              <ol className="mt-3 grid gap-3 sm:grid-cols-3 sm:gap-4">
-                {phase.steps.map((step, i) => {
-                  const n = p * 3 + i;
-                  return (
-                    <li key={step.title} className="reveal min-w-0">
-                      <a
-                        href={step.href}
-                        className="group flex h-full items-center gap-4 overflow-hidden rounded-lg border border-hairline bg-surface p-3 transition-[border-color,box-shadow] duration-300 hover:border-line hover:shadow-lift sm:block sm:p-0"
-                      >
-                        <span className="relative block size-20 shrink-0 overflow-hidden rounded-md bg-surface-2 sm:aspect-[3/2] sm:size-auto sm:rounded-none">
-                          <Image
-                            src={stepPhotos[n]}
-                            alt=""
-                            fill
-                            sizes="(min-width: 1280px) 400px, (min-width: 640px) 33vw, 80px"
-                            className="object-cover transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.05]"
-                          />
-                          <span className="absolute start-2 top-2 grid size-8 place-items-center rounded-full bg-white/90 font-mono text-xs text-accent shadow-sm sm:start-3 sm:top-3 sm:size-9 sm:text-sm">
-                            {num(n + 1)}
-                          </span>
-                        </span>
-                        <span className="block min-w-0 sm:p-4">
-                          <span className="block text-lg leading-snug font-medium tracking-[-0.01em] transition-colors group-hover:text-accent">
-                            {step.title}
-                          </span>
-                          <span className="mt-1 block text-sm text-ink-3">
-                            {step.body}
-                          </span>
-                        </span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          ))}
-        </div>
+        <JourneyRoute phases={journey.phases} />
       </Block>
 
       {/* Step 01 */}
@@ -335,7 +388,7 @@ export async function HomeC({ place }: { place: string }) {
                       {photo?.src ? (
                         <Image
                           src={photo.src}
-                          alt=""
+                          alt={photo.alt}
                           fill
                           sizes="(min-width: 1024px) 12vw, (min-width: 640px) 24vw, 48vw"
                           className="object-cover transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.06]"
@@ -437,11 +490,11 @@ export async function HomeC({ place }: { place: string }) {
                     // A faded photo along the card's far side, behind the words.
                     <span
                       aria-hidden
-                      className="absolute inset-y-0 end-0 -z-10 hidden w-[62%] sm:block opacity-[0.3] grayscale-[25%] transition-opacity duration-500 ease-(--ease-soft) [mask-image:linear-gradient(to_right,transparent,black_75%)] group-hover:opacity-[0.4] rtl:[mask-image:linear-gradient(to_left,transparent,black_75%)]"
+                      className="absolute inset-y-0 end-0 -z-10 hidden w-[55%] sm:block opacity-95 transition-opacity duration-500 ease-(--ease-soft) [mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.25)_18%,rgb(0_0_0/0.7)_40%,black_62%)] group-hover:opacity-100 rtl:[mask-image:linear-gradient(to_left,transparent,rgb(0_0_0/0.25)_18%,rgb(0_0_0/0.7)_40%,black_62%)]"
                     >
                       <Image
                         src={selectionPhotos[i]}
-                        alt=""
+                        alt={item.title}
                         fill
                         sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 60vw"
                         className="object-cover"
@@ -451,10 +504,11 @@ export async function HomeC({ place }: { place: string }) {
                   <span className="home-pop grid size-11 place-items-center rounded-md bg-accent-soft text-accent">
                     <Glyph size={22} aria-hidden />
                   </span>
-                  <h3 className="mt-5 text-lg font-medium tracking-[-0.01em]">
+                  {/* The words keep to the clear half, beside the photo. */}
+                  <h3 className="mt-5 text-lg font-medium tracking-[-0.01em] sm:max-w-[55%]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-base text-ink-2">{item.body}</p>
+                  <p className="mt-2 text-base text-ink-2 sm:max-w-[55%]">{item.body}</p>
                 </li>
               );
             })}
@@ -480,7 +534,7 @@ export async function HomeC({ place }: { place: string }) {
                 <div className="relative aspect-[3/2] bg-surface-2">
                   <Image
                     src={stepPhotos[3 + i]}
-                    alt=""
+                    alt={item.title}
                     fill
                     sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
                     className="object-cover"
@@ -555,7 +609,7 @@ export async function HomeC({ place }: { place: string }) {
                 <div className="relative aspect-[3/2] bg-surface-2">
                   <Image
                     src={travelPhotos[item.icon]}
-                    alt=""
+                    alt={item.title}
                     fill
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                     className="object-cover"
@@ -607,7 +661,7 @@ export async function HomeC({ place }: { place: string }) {
       <Block id="faq" heading={faq.heading}>
         <div className="reveal divide-y divide-hairline border-y border-hairline">
           {faq.items.map((item, i) => (
-            <details key={i} className="group accordion">
+            <details key={i} name="faq" className="group accordion">
               <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-4 py-4 text-base font-medium hover:text-accent sm:grid-cols-[2.5rem_1fr_auto] sm:py-5 sm:text-lg">
                 <span className="hidden font-mono text-sm font-normal text-ink-3 sm:inline">
                   {num(i + 1)}
@@ -631,6 +685,7 @@ export async function HomeC({ place }: { place: string }) {
       {/* Closing form */}
       <section
         id="plan"
+        data-source="/"
         className="band-deep relative isolate scroll-mt-24 overflow-hidden py-14 text-white sm:py-28"
       >
         <Container className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
