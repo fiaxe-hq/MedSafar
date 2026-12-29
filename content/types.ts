@@ -445,11 +445,14 @@ export type Post = Pending & {
   category: string;
   author: string;
   summary: string;
-  /** One entry per paragraph. */
+  /** One entry per paragraph, "## " heading, list, table or note (components/catalog/PostBody.tsx). */
   body: string[];
   picture?: Picture;
   /** Where the facts in the post come from. */
   sources?: { label: string; href: string }[];
+  /** Short questions and answers under the article, for readers who skim
+   *  and for search engines and AI assistants (FAQPage). */
+  faq?: Faq[];
   /** Slugs of treatments and hospitals the post is about. */
   treatments: string[];
   hospitals: string[];
@@ -617,6 +620,12 @@ export type CatalogContent = {
       disclaimerLink: string;
       treatments: string;
       hospitals: string;
+      /** Heading over a post's quick answers. */
+      faq: string;
+      /** Heading over the list of a post's sections. */
+      contents: string;
+      /** {n} is whole minutes. */
+      readTime: string;
     };
   };
   enquiry: {

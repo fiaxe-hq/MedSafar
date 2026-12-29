@@ -238,11 +238,17 @@ export const kinds: Record<ListKind, KindInfo> = {
             type: "paragraphs",
             key: "body",
             label: "Text",
-            help: "Leave an empty line between paragraphs.",
+            help: "Leave an empty line between paragraphs. Start a heading with ## and each line of a list with a dash. Link to a page like this: [knee replacement](/treatments/knee-replacement). **Two stars** make words bold, [3] points to source 3, > starts a note that stands out, - [ ] starts a checklist line, and lines that start with | make a table, the first being its header.",
             required: true,
           },
           { type: "picture", key: "picture", label: "Photo", help: pictureHelp, omitEmpty: true },
           { type: "sources", key: "sources", label: "Sources", help: "Where the facts come from. Each needs a name and a web address." },
+          {
+            type: "faq",
+            key: "faq",
+            label: "Quick answers",
+            help: "Optional. Short questions people search for, each answered in two or three sentences. Shown under the article.",
+          },
         ],
       },
       {

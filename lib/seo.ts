@@ -182,18 +182,23 @@ export const doctorJsonLd = (lang: string, d: Doctor, speciality: string, hospit
     : {}),
 });
 
-/** A blog article. */
-export const postJsonLd = (lang: string, p: Post) => ({
+/** A blog article. `about` names the treatments it covers. */
+export const postJsonLd = (lang: string, p: Post, about: string[] = []) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
+  "@id": `${abs(lang, `/blog/${p.slug}`)}#article`,
   url: abs(lang, `/blog/${p.slug}`),
+  mainEntityOfPage: abs(lang, `/blog/${p.slug}`),
   headline: p.title,
   description: p.summary,
   inLanguage: lang,
-  ...(p.date ? { datePublished: p.date } : {}),
-  image: image(p.picture && !p.picture.pending ? p.picture.src : null),
-  author: { "@type": "Organization", name: p.author },
+  ...(p.date ? { datePublished: p.date, dateModified: p.date } : {}),
+  image: image(p.picture && !p.picture.pending ? p.picture.src : null) ?? `${siteUrl}/opengraph-image.png`,
+  author: /med\s?safar/i.test(p.author) ? org : { "@type": "Person", name: p.author },
   publisher: org,
+  isPartOf: { "@id": `${siteUrl}/#website` },
+  wordCount: p.body.join(" ").split(/\s+/).length,
+  ...(about.length ? { about: about.map((name) => ({ "@type": "MedicalProcedure", name })) } : {}),
   ...(p.sources?.length ? { citation: p.sources.map((s) => s.href) } : {}),
 });
 

@@ -37,10 +37,13 @@ export default async function Page({ searchParams }: Props) {
   const text = catalog.blog;
   const category = first((await searchParams).category);
 
-  const [posts, categories] = await Promise.all([
+  const [posts, allPosts, categories] = await Promise.all([
     getPosts({ category }),
+    getPosts(),
     getPostCategories(),
   ]);
+  // Only categories that have a post. With one, there is nothing to filter.
+  const used = categories.filter((c) => allPosts.some((p) => p.category === c.slug));
 
   return (
     <PageShell current="/blog">
@@ -50,26 +53,28 @@ export default async function Page({ searchParams }: Props) {
         tight
       />
 
-      <div className="bg-[linear-gradient(to_bottom,var(--color-bg)_50%,var(--color-surface-2)_50%)]">
-        <Container>
-          <div className="relative rounded-2xl shadow-[0_24px_60px_-20px_rgb(15_40_35/0.25),0_8px_20px_-8px_rgb(15_40_35/0.12)]">
-            <Filters
-              action="/blog"
-              fields={[
-                {
-                  name: "category",
-                  label: text.filters.category,
-                  value: category,
-                  options: categories.map((c) => ({
-                    value: c.slug,
-                    label: c.name,
-                  })),
-                },
-              ]}
-            />
-          </div>
-        </Container>
-      </div>
+      {used.length > 1 ? (
+        <div className="bg-[linear-gradient(to_bottom,var(--color-bg)_50%,var(--color-surface-2)_50%)]">
+          <Container>
+            <div className="relative rounded-2xl shadow-[0_24px_60px_-20px_rgb(15_40_35/0.25),0_8px_20px_-8px_rgb(15_40_35/0.12)]">
+              <Filters
+                action="/blog"
+                fields={[
+                  {
+                    name: "category",
+                    label: text.filters.category,
+                    value: category,
+                    options: used.map((c) => ({
+                      value: c.slug,
+                      label: c.name,
+                    })),
+                  },
+                ]}
+              />
+            </div>
+          </Container>
+        </div>
+      ) : null}
 
       <Section tone="quiet" className="!pt-8 sm:!pt-10">
         <ResultCount count={posts.length} />
