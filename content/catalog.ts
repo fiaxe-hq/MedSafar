@@ -235,6 +235,9 @@ export const catalog: CatalogContent = {
       disclaimerLink: "Read Our Full Disclaimer",
       treatments: "Treatments in This Article",
       hospitals: "Hospitals in This Article",
+      faq: "Quick Answers",
+      contents: "In This Article",
+      readTime: "{n} min read",
     },
   },
 

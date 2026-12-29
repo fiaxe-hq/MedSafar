@@ -11,7 +11,7 @@ import { siteUrl } from "@/lib/seo";
  */
 export async function GET() {
   await connection();
-  const { site, global, specialities, treatments, hospitals, doctors } = await textWithEdits("en");
+  const { site, global, specialities, treatments, hospitals, doctors, posts } = await textWithEdits("en");
   const real = <T extends { pending?: boolean }>(records: T[]) => records.filter((r) => !r.pending);
   const url = (path: string) => `${siteUrl}${path}`;
   const end = (text: string) => text.trim().replace(/.+$/, "");
@@ -64,6 +64,13 @@ export async function GET() {
 
   lines.push("", "## Questions patients ask", "");
   for (const q of global.faq.items) lines.push(`### ${q.question}`, "", q.answer, "");
+
+  const articles = real(posts).filter((p) => !hiddenLink(`/blog/${p.slug}`));
+  if (articles.length) {
+    lines.push("## Guides and articles", "");
+    for (const p of articles) lines.push(`- [${p.title}](${url(`/blog/${p.slug}`)})${p.date ? ` (${p.date})` : ""}: ${p.summary}`);
+    lines.push("");
+  }
 
   lines.push(
     "## Other pages",
