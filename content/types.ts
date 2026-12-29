@@ -529,6 +529,12 @@ export type CatalogContent = {
       packages: string;
       /** Beside the lowest package price, e.g. "Packages from $400". */
       priceFrom: string;
+      /** A price that may change, e.g. "approx. $400". */
+      priceApprox: string;
+      /** Beside a price: the day it was last checked. */
+      priceAsOf: string;
+      /** Above the package prices. */
+      priceNotice: string;
       packagesNote: string;
       quoteHeading: string;
       quoteBody: string;

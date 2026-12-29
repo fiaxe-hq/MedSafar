@@ -29,6 +29,9 @@ const wockhardtNagpurPhoto = photos("wockhardt-nagpur");
 const wockhardtHeartPhoto = photos("wockhardt-nagpur-heart");
 const wockhardtRajkotPhoto = photos("wockhardt-rajkot");
 
+/** The day the package prices were last checked, shown beside them. Change it when they are checked again. */
+export const pricesAsOf = "2026-12-29";
+
 export const hospitals: Hospital[] = [
   {
     slug: "nanavati-max",

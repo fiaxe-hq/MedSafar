@@ -1,4 +1,5 @@
 import type { Text } from "@/lib/i18n/source";
+import { pricesAsOf } from "@/data/hospitals";
 import { languages, localPath } from "@/lib/i18n/languages";
 import type { Doctor, Faq, Hospital, Post, Speciality, Treatment } from "@/content/types";
 
@@ -156,6 +157,7 @@ export const hospitalJsonLd = (lang: string, h: Hospital, specialities: string[]
             category: group.category,
             price: item.priceUsd,
             priceCurrency: "USD",
+            description: `Approximate price as of ${pricesAsOf}. The hospital's written estimate confirms the final cost.`,
           })),
         ),
       }
