@@ -3,6 +3,7 @@ import { textWithEdits } from "@/lib/i18n/text";
 import { languages } from "@/lib/i18n/languages";
 import { hiddenLink } from "@/lib/preview";
 import { siteUrl } from "@/lib/seo";
+import { pricesAsOf } from "@/data/hospitals";
 
 /**
  * /llms.txt: the site in plain text for AI assistants (ChatGPT, Claude,
@@ -49,10 +50,10 @@ export async function GET() {
   lines.push("## Partner hospitals and package prices", "");
   for (const h of real(hospitals)) {
     const prices = (h.packages ?? []).flatMap((g) => g.items.map((i) => i.priceUsd));
-    const range = prices.length ? ` Package prices from ${usd(Math.min(...prices))} to ${usd(Math.max(...prices))}.` : "";
+    const range = prices.length ? ` Approximate package prices (as of ${pricesAsOf}, they can change) from ${usd(Math.min(...prices))} to ${usd(Math.max(...prices))}.` : "";
     lines.push(`- [${h.name}, ${h.city}](${url(`/hospitals/${h.slug}`)})${h.accreditation ? ` (${h.accreditation})` : ""}: ${h.overview}${range}`);
     for (const g of h.packages ?? []) {
-      lines.push(`  - ${g.category}: ${g.items.map((i) => `${i.name} ${usd(i.priceUsd)}`).join("; ")}`);
+      lines.push(`  - ${g.category}: ${g.items.map((i) => `${i.name} approx. ${usd(i.priceUsd)}`).join("; ")}`);
     }
   }
 

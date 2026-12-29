@@ -27,7 +27,7 @@ export const posts: Post[] = [
       "Liver cancer treatment in India explained for patients from abroad: your options by stage, the cost, the visa and what to ask a hospital before you travel.",
     body: [
       "Liver cancer treatment in India can mean surgery, ablation, TACE, medicines or a liver transplant. The right one depends mainly on two things: how far the cancer has spread, and how well your liver still works.",
-      "= Can it be cured? | Sometimes, if it is found early\n= Liver transplant cost | US$26,500 at Nanavati Max in Mumbai, or US$22,500 for patients from CIS countries [1]\n= Other treatments | Priced for you after the hospital sees your scans\n= Time in hospital | From 1 night for ablation to about 21 days for a transplant [2][1]\n= For a transplant | Plan to bring a family member who can donate",
+      "= Can it be cured? | Sometimes, if it is found early\n= Liver transplant cost | Approximately US$26,500 at Nanavati Max in Mumbai, or approximately US$22,500 for patients from CIS countries (as of 29 December 2026) [1]\n= Other treatments | Priced for you after the hospital sees your scans\n= Time in hospital | From 1 night for ablation to about 21 days for a transplant [2][1]\n= For a transplant | Plan to bring a family member who can donate",
       "## Can liver cancer be cured?",
       "Sometimes, if it is found early. Surgery, a liver transplant and ablation all offer a chance of cure in early liver cancer. But only 10% to 23% of patients may be able to have surgery aimed at a cure [3].",
       "In studies of people whose cancer was found early, this many were alive five years later [3]:",
@@ -54,14 +54,15 @@ export const posts: Post[] = [
       "For advanced cancer, [immunotherapy and targeted medicines](/treatments/targeted-therapy-immunotherapy) are the main options. In a trial of 501 people, half of those given atezolizumab with bevacizumab lived longer than 19.2 months. With sorafenib, an older medicine, it was 13.4 months [3]. Focused radiation can treat some small tumours [3][8].",
       "## How much does liver cancer treatment cost in India?",
       "It depends on the treatment. We publish a price only when a hospital has given it to us. Today that is the liver transplant cost at Nanavati Max Super Speciality Hospital in Mumbai [1].",
-      "| Treatment | Price\n| Liver transplant, adult | US$26,500\n| Liver transplant, adult from a CIS country | US$22,500\n| Surgery, ablation, TACE, TARE or medicines | Written estimate after the hospital sees your scans",
+      "| Treatment | Approximate price (as of 29 December 2026)\n| Liver transplant, adult | Approx. US$26,500\n| Liver transplant, adult from a CIS country | Approx. US$22,500\n| Surgery, ablation, TACE, TARE or medicines | Written estimate after the hospital sees your scans",
+      "> These prices are approximate (as of 29 December 2026) and can change. Your final price is the one in the hospital's written estimate.",
       "The transplant package covers a 21-day hospital stay. Before you compare it with another quote, ask if these are included:",
       "- [ ] The donor's tests, surgery and hospital stay\n- [ ] Your tests before you are admitted\n- [ ] Extra days, and treatment of any complications\n- [ ] Medicines to take home",
       "Flights, visa and your hotel are separate.",
       "## Which is the cheapest country for a liver transplant?",
       "We found no reliable, up-to-date ranking, so be careful with websites that name one. Published studies give these average costs [9][10]:",
       "| Where | Average cost | Study\n| United States | US$163,438 | Review of 30 studies, 2009\n| Other OECD countries, mostly high-income | US$103,548 | The same review\n| Mongolia | US$39,589 | 143 transplants, 2011 to 2021",
-      "> Do not compare these directly with the US$26,500 package in Mumbai. The studies use older prices and count costs in different ways.",
+      "> Do not compare these directly with the package of approximately US$26,500 in Mumbai (as of 29 December 2026). The studies use older prices and count costs in different ways.",
       "Think about the years after the operation too. You will take anti-rejection medicines for the rest of your life [11], so find out what they cost at home and whether you can get them there.",
       "## Can a patient from abroad have a liver transplant in India?",
       "Yes, but most patients should plan to bring a close family member who is willing and healthy enough to donate.",
@@ -153,7 +154,7 @@ export const posts: Post[] = [
       {
         question: "How much does liver cancer treatment cost in India?",
         answer:
-          "It depends on the treatment. An adult liver transplant at Nanavati Max in Mumbai is US$26,500, or US$22,500 for patients from CIS countries. Surgery, ablation, TACE and medicines are priced for each patient after the hospital has seen the scans.",
+          "It depends on the treatment. An adult liver transplant at Nanavati Max in Mumbai is approximately US$26,500, or approximately US$22,500 for patients from CIS countries (as of 29 December 2026). Surgery, ablation, TACE and medicines are priced for each patient after the hospital has seen the scans.",
       },
       {
         question: "Can stage 4 liver cancer be cured?",
@@ -191,13 +192,14 @@ export const posts: Post[] = [
     category: "treatments",
     author: "Med Safar",
     summary:
-      "Knee replacement surgery cost in India: US$5,500 for one knee, US$8,000 for both at a Mumbai hospital. What it covers, the visa, recovery and flying home.",
+      "Knee replacement surgery cost in India: approx. US$5,500 for one knee, approx. US$8,000 for both in Mumbai (as of 29 December 2026). Visa and recovery too.",
     body: [
-      "Knee replacement surgery in India costs US$5,500 for one knee and US$8,000 for both at Nanavati Max Super Speciality Hospital in Mumbai [1]. That is the hospital's package price for patients from abroad. Here is how to compare it with other quotes, and what to plan before you travel.",
-      "= One knee | US$5,500, with 6 days in hospital [1]\n= Both knees | US$8,000, with 8 days in hospital [1]\n= Walking again | Soon after the operation, with a frame or crutches [2]\n= Full recovery | Several months or longer [2]\n= Flying home | Agree the date with your surgeon before you book",
+      "Knee replacement surgery in India costs approximately US$5,500 for one knee and approximately US$8,000 for both at Nanavati Max Super Speciality Hospital in Mumbai (as of 29 December 2026) [1]. That is the hospital's package price for patients from abroad. Here is how to compare it with other quotes, and what to plan before you travel.",
+      "= One knee | Approximately US$5,500 (as of 29 December 2026), with 6 days in hospital [1]\n= Both knees | Approximately US$8,000 (as of 29 December 2026), with 8 days in hospital [1]\n= Walking again | Soon after the operation, with a frame or crutches [2]\n= Full recovery | Several months or longer [2]\n= Flying home | Agree the date with your surgeon before you book",
       "## What is the knee replacement surgery cost in India?",
       "These are the prices at Nanavati Max in Mumbai for a total knee replacement [1]:",
-      "| Operation | Price | Hospital stay\n| One knee | US$5,500 | 6 days: 1 in intensive care, 5 on the ward\n| Both knees | US$8,000 | 8 days: 2 in intensive care, 6 on the ward",
+      "| Operation | Approximate price (as of 29 December 2026) | Hospital stay\n| One knee | Approx. US$5,500 | 6 days: 1 in intensive care, 5 on the ward\n| Both knees | Approx. US$8,000 | 8 days: 2 in intensive care, 6 on the ward",
+      "> These prices are approximate (as of 29 December 2026) and can change. Your final price is the one in the hospital's written estimate.",
       "The knee replacement price in India is different at each hospital. For a partial or robotic operation, or for our other hospitals, ask us for a written estimate.",
       "**These can cost extra, so ask about each one:**",
       "- [ ] Tests before you are admitted\n- [ ] Extra days in hospital, or treatment of a complication\n- [ ] Medicines to take home\n- [ ] Physiotherapy after you leave hospital",
@@ -326,12 +328,12 @@ export const posts: Post[] = [
       {
         question: "What is the cost of knee replacement in India for both legs?",
         answer:
-          "At Nanavati Max in Mumbai, the package for international patients is US$8,000 for both knees, with 8 days in hospital. One knee is US$5,500, with 6 days in hospital.",
+          "At Nanavati Max in Mumbai, the package for international patients is approximately US$8,000 for both knees, with 8 days in hospital. One knee is approximately US$5,500, with 6 days in hospital. Prices are as of 29 December 2026.",
       },
       {
         question: "Which is the cheapest country for knee replacement?",
         answer:
-          "We found no recent, reliable ranking of every country. Compare written estimates for the same operation, and add flights, visa, hotel and follow-up. At Nanavati Max in Mumbai, the package for international patients is US$5,500 for one knee.",
+          "We found no recent, reliable ranking of every country. Compare written estimates for the same operation, and add flights, visa, hotel and follow-up. At Nanavati Max in Mumbai, the package for international patients is approximately US$5,500 for one knee (as of 29 December 2026).",
       },
       {
         question: "Is knee replacement a major surgery?",

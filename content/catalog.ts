@@ -74,6 +74,9 @@ export const catalog: CatalogContent = {
       },
       packages: "Package Prices",
       priceFrom: "Packages from",
+      priceApprox: "approx. {price}",
+      priceAsOf: "(as of {date})",
+      priceNotice: "These prices are approximate (as of {date}) and can change.",
       packagesNote:
         "Package prices from the hospital, in US dollars, for the hospital stay shown. Your written estimate confirms the final cost for your case, including anything outside the package.",
       quoteHeading: "Ask for a Price",

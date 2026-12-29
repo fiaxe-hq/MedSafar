@@ -21,6 +21,9 @@ import { TreatmentCard } from "@/components/catalog/TreatmentCard";
 import { TreatmentSearchList } from "@/components/catalog/TreatmentSearchList";
 import { searchWords } from "@/data/bodyMap";
 import { PackagePrices, QuotePrompt } from "@/components/catalog/PackagePrices";
+import { fill } from "@/content/ui";
+import { formatDate } from "@/lib/format";
+import { pricesAsOf } from "@/data/hospitals";
 import { EnquiryBlock } from "@/components/sections/EnquiryBlock";
 import { Container } from "@/components/ui/Container";
 import { Mark } from "@/components/ui/Pending";
@@ -59,6 +62,7 @@ export default async function Page({ params }: Props) {
   if (!hospital) notFound();
 
   const text = catalog.hospitals;
+  const asOf = formatDate(pricesAsOf, lang.code);
   const [doctors, treatments, specialities] = await Promise.all([
     getDoctors({ hospital: hospital.slug }),
     getTreatmentsBySlugs(hospital.treatments),
@@ -188,8 +192,9 @@ export default async function Page({ params }: Props) {
                     </dt>
                     <dd className="mt-0.5 text-base text-ink">
                       <a href="#packages" className="font-semibold text-accent underline-offset-4 hover:underline">
-                        {usd.format(lowest)}
-                      </a>
+                        {fill(text.detail.priceApprox, { price: usd.format(lowest) })}
+                      </a>{" "}
+                      <span className="text-sm text-ink-3">{fill(text.detail.priceAsOf, { date: asOf })}</span>
                     </dd>
                   </div>
                 ) : null}
@@ -244,9 +249,9 @@ export default async function Page({ params }: Props) {
       <Section id="packages" tone={tone()}>
         {hospital.packages?.length ? (
           <>
-            <SectionHead heading={text.detail.packages} />
+            <SectionHead heading={text.detail.packages} intro={fill(text.detail.priceNotice, { date: asOf })} />
             <div className="mt-10">
-              <PackagePrices groups={hospital.packages} note={text.detail.packagesNote} stay={ui.stay} />
+              <PackagePrices groups={hospital.packages} note={text.detail.packagesNote} stay={ui.stay} approx={text.detail.priceApprox} />
             </div>
           </>
         ) : (

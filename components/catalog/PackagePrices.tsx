@@ -18,7 +18,18 @@ function formatStay(stay: string, text: Ui["stay"]): string {
 }
 
 /** The package prices a hospital has supplied, grouped by category. */
-export function PackagePrices({ groups, note, stay }: { groups: PackageGroup[]; note: string; stay: Ui["stay"] }) {
+export function PackagePrices({
+  groups,
+  note,
+  stay,
+  approx,
+}: {
+  groups: PackageGroup[];
+  note: string;
+  stay: Ui["stay"];
+  /** "approx. {price}" in the page's language. */
+  approx: string;
+}) {
   return (
     <div>
       <div className="reveal gap-x-8 lg:columns-2">
@@ -35,7 +46,9 @@ export function PackagePrices({ groups, note, stay }: { groups: PackageGroup[]; 
                     <p className="text-base text-ink">{item.name}</p>
                     <p className="mt-0.5 text-sm text-ink-3">{formatStay(item.stay, stay)}</p>
                   </div>
-                  <p className="shrink-0 text-base font-semibold text-ink tabular-nums">{usd.format(item.priceUsd)}</p>
+                  <p className="shrink-0 text-base font-semibold text-ink tabular-nums">
+                    {fill(approx, { price: usd.format(item.priceUsd) })}
+                  </p>
                 </li>
               ))}
             </ul>
